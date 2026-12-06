@@ -1,0 +1,65 @@
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaBus - Rutas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #1e293b; color: #fff; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: bold; }
+    .logo span { color: #e07a16; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 24px; font-size: 14px; }
+    nav a.activo, nav a:hover { color: #ffffff; font-weight: bold; }
+    main { max-width: 900px; width: 92%; margin: 32px auto; background: #fff; padding: 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); flex: 1; }
+    h1 { font-size: 22px; color: #1e293b; margin-bottom: 6px; }
+    .subtitulo { font-size: 14px; color: #64748b; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #1e293b; color: #fff; text-align: left; padding: 10px 12px; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+    .ruta { color: #e07a16; font-weight: bold; }
+    footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 12px; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Ruta<span>Bus</span></div>
+    <nav>
+      <a href="index.html" class="activo">Rutas</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Horarios de los buses de la universidad</h1>
+    <p class="subtitulo">Consulta la hora de salida y de llegada de cada ruta.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ruta</th>
+          <th>Recorrido</th>
+          <th>Sale</th>
+          <th>Llega</th>
+          <th>Días</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ruta">Ruta 1</td>
+          <td>Campus – Centro</td>
+          <td>06:30</td>
+          <td>07:15</td>
+          <td>Lunes a viernes</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    RutaBus · Prototipo del taller de Control de versiones
+  </footer>
+</body>
+</html>
