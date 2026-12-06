@@ -1,0 +1,96 @@
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaBus - Horarios</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #1e293b; color: #fff; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: bold; }
+    .logo span { color: #e07a16; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 24px; font-size: 14px; }
+    nav a.activo, nav a:hover { color: #ffffff; font-weight: bold; }
+    main { max-width: 900px; width: 92%; margin: 32px auto; background: #fff; padding: 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); flex: 1; }
+    h1 { font-size: 22px; color: #1e293b; margin-bottom: 6px; }
+    .subtitulo { font-size: 14px; color: #64748b; margin-bottom: 20px; }
+    .filtros { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .campo { flex: 1; min-width: 220px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #334155; }
+    select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+    button { background: #e07a16; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-bottom: 18px; }
+    button:hover { background: #c5670e; }
+    .resultado { background: #fffbeb; border-left: 4px solid #e07a16; padding: 14px 16px; font-size: 14px; }
+    footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 12px; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Ruta<span>Bus</span></div>
+    <nav>
+      <a href="index.html">Rutas</a>
+      <a href="horarios.html" class="activo">Horarios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Consulta tu horario</h1>
+    <p class="subtitulo">Elige la ruta y el día que necesitas.</p>
+
+    <div class="filtros">
+      <div class="campo">
+        <label for="ruta">Ruta</label>
+        <select id="ruta">
+          <option value="r1">Ruta 1 – Campus a Centro</option>
+          <option value="r2">Ruta 2 – Campus a Terminal</option>
+          <option value="r3">Ruta 3 – Campus a Mercado</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="dia">Día</label>
+        <select id="dia">
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+          <option value="Viernes">Viernes</option>
+          <option value="Sábado">Sábado</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" onclick="mostrarHorario()">Ver horario</button>
+
+    <div class="resultado" id="resultado">
+      <strong>Ruta 1 · Campus – Centro</strong><br>
+      Sale a las 06:30 y llega a las 07:15.
+    </div>
+  </main>
+
+  <footer>
+    RutaBus · Prototipo del taller de Control de versiones
+  </footer>
+
+  <script>
+    const rutas = {
+      r1: { nombre: "Ruta 1 · Campus – Centro", sale: "06:30", llega: "07:15", sabado: false },
+      r2: { nombre: "Ruta 2 · Campus – Terminal", sale: "07:00", llega: "07:50", sabado: false },
+      r3: { nombre: "Ruta 3 · Campus – Mercado", sale: "08:00", llega: "08:40", sabado: true }
+    };
+
+    function mostrarHorario() {
+      const ruta = rutas[document.getElementById("ruta").value];
+      const dia = document.getElementById("dia").value;
+      const caja = document.getElementById("resultado");
+
+      if (dia === "Sábado" && !ruta.sabado) {
+        caja.innerHTML = `<strong>${ruta.nombre}</strong><br>No hay servicio los sábados (opera de lunes a viernes).`;
+      } else {
+        caja.innerHTML = `<strong>${ruta.nombre}</strong> (${dia})<br>Sale a las ${ruta.sale} y llega a las ${ruta.llega}.`;
+      }
+    }
+  </script>
+</body>
+</html>
